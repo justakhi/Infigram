@@ -795,8 +795,15 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             loadTexture(R.drawable.intro_tg_plane, 21);
             loadTexture(v -> {
                 Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                paint.setColor(ThemeColors.TELEGRAM_COLOR); // It's logo color, it should not be colored by the theme
                 int size = dp(ICON_HEIGHT_DP);
+                // INFIGRAM START - cosmic indigo-to-cyan circle for Page 1 OpenGL logo
+                paint.setShader(new android.graphics.LinearGradient(
+                        0, size, size, 0,
+                        new int[]{0xFF1E1B4B, 0xFF283593, 0xFF00A8E8},
+                        new float[]{0f, 0.45f, 1f},
+                        android.graphics.Shader.TileMode.CLAMP
+                ));
+                // INFIGRAM END
                 Bitmap bm = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
                 Canvas c = new Canvas(bm);
                 c.drawCircle(size / 2f, size / 2f, size / 2f, paint);

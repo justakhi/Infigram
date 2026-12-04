@@ -59,20 +59,20 @@ public final class InfigramLoginUi {
 
         ImageView langButton = createTopIcon(context, R.drawable.msg_language, v ->
                 fragment.presentFragment(new LanguageSelectActivity()));
-        bar.addView(langButton, LayoutHelper.createLinear(36, 36, 0, 0, 4, 0));
+        bar.addView(langButton, LayoutHelper.createLinear(32, 32, 0, 0, 6, 0));
 
         ImageView qrButton = createTopIcon(context, R.drawable.msg_qrcode, v ->
                 new InfigramQrLoginSheet(context, currentAccount, authCallback).show());
-        bar.addView(qrButton, LayoutHelper.createLinear(36, 36, 0, 0, 4, 0));
+        bar.addView(qrButton, LayoutHelper.createLinear(32, 32, 0, 0, 0, 0));
 
-        root.addView(bar, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 36, Gravity.RIGHT | Gravity.TOP, 16, 14, 54, 0));
+        root.addView(bar, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 32, Gravity.RIGHT | Gravity.TOP, 16, 16, 54, 0));
         return bar;
     }
 
     public static void updateTopBarMargin(LinearLayout bar, int statusBarHeight) {
         if (bar != null) {
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) bar.getLayoutParams();
-            int target = dp(14) + statusBarHeight;
+            int target = dp(16) + statusBarHeight;
             if (lp.topMargin != target) {
                 lp.topMargin = target;
                 bar.requestLayout();
@@ -83,8 +83,10 @@ public final class InfigramLoginUi {
     private static ImageView createTopIcon(Context context, int resId, View.OnClickListener listener) {
         ImageView iv = new ImageView(context);
         iv.setImageResource(resId);
-        iv.setScaleType(ImageView.ScaleType.CENTER);
-        iv.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText3), PorterDuff.Mode.SRC_IN));
+        iv.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        int pad = dp(4);
+        iv.setPadding(pad, pad, pad, pad);
+        iv.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText), PorterDuff.Mode.SRC_IN));
         iv.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector), 1));
         iv.setOnClickListener(listener);
         return iv;
