@@ -215,7 +215,7 @@ public class InfigramBotLoginActivity extends BaseFragment {
             setLoading(false);
             if (response instanceof TLRPC.TL_auth_authorization) {
                 TLRPC.TL_auth_authorization auth = (TLRPC.TL_auth_authorization) response;
-                finishFragment();
+                removeSelfFromStack(true);
                 if (authCallback != null) {
                     authCallback.onAuthSuccess(auth);
                 }

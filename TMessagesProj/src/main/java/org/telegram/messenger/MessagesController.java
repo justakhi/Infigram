@@ -10623,6 +10623,15 @@ public class MessagesController extends BaseController implements NotificationCe
                     if (onEmptyCallback != null && dialogsRes.dialogs.isEmpty()) {
                         AndroidUtilities.runOnUIThread(onEmptyCallback);
                     }
+                } else if ("BOT_METHOD_INVALID".equals(error.text) || (getUserConfig().getCurrentUser() != null && getUserConfig().getCurrentUser().bot)) {
+                    // INFIGRAM START - bots cannot call messages.getDialogs; fall back to local cache & mark loaded
+                    AndroidUtilities.runOnUIThread(() -> {
+                        loadingDialogs.put(folderId, false);
+                        dialogsEndReached.put(folderId, true);
+                        serverDialogsEndReached.put(folderId, true);
+                        getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+                    });
+                    // INFIGRAM END
                 }
             });
         }
