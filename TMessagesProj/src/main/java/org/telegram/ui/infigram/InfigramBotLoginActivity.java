@@ -22,14 +22,17 @@ import org.telegram.messenger.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.ActionBar.ActionBarMenu;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.OutlineTextContainerView;
+import org.telegram.ui.Components.ProxyDrawable;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.TransformableLoginButtonView;
+import org.telegram.ui.ProxyListActivity;
 
 /**
  * Clean Telegram-native screen for signing in with a @BotFather bot token.
@@ -66,9 +69,13 @@ public class InfigramBotLoginActivity extends BaseFragment {
             public void onItemClick(int id) {
                 if (id == -1) {
                     finishFragment();
+                } else if (id == 1) {
+                    presentFragment(new ProxyListActivity());
                 }
             }
         });
+        ActionBarMenu menu = actionBar.createMenu();
+        menu.addItem(1, new ProxyDrawable(context));
 
         FrameLayout root = new FrameLayout(context);
         root.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
@@ -99,7 +106,7 @@ public class InfigramBotLoginActivity extends BaseFragment {
 
         tokenContainer = new OutlineTextContainerView(context);
         tokenContainer.setText(context.getString(com.infigram.features.R.string.infigram_bot_token_title));
-        content.addView(tokenContainer, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 18));
+        content.addView(tokenContainer, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 10));
 
         tokenField = new EditTextBoldCursor(context);
         tokenField.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
@@ -124,6 +131,16 @@ public class InfigramBotLoginActivity extends BaseFragment {
         });
         tokenContainer.attachEditText(tokenField);
         tokenContainer.addView(tokenField, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+
+        TextView phoneLoginLink = new TextView(context);
+        phoneLoginLink.setText(context.getString(com.infigram.features.R.string.infigram_login_phone_number));
+        phoneLoginLink.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4));
+        phoneLoginLink.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
+        phoneLoginLink.setTypeface(AndroidUtilities.bold());
+        phoneLoginLink.setPadding(dp(4), dp(6), dp(4), dp(6));
+        phoneLoginLink.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector), 2));
+        phoneLoginLink.setOnClickListener(v -> finishFragment());
+        content.addView(phoneLoginLink, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT, 0, 0, 0, 14));
 
         TextView infoView = new TextView(context);
         infoView.setText(context.getString(com.infigram.features.R.string.infigram_bot_token_info));

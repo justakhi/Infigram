@@ -4,10 +4,11 @@
     <string name="infigram_intro_title">Infigram</string>
     <string name="infigram_intro_subtitle">A fast, cosmic messaging experience built on Telegram\'s open platform.</string>
     <string name="infigram_login_bot_token">Login with Bot Token</string>
+    <string name="infigram_login_phone_number">Login with phone number</string>
     <string name="infigram_bot_token_title">Bot Token</string>
-    <string name="infigram_bot_token_subtitle">Enter your @BotFather token to sign in as a bot.</string>
+    <string name="infigram_bot_token_subtitle">Please enter your bot token.</string>
     <string name="infigram_bot_token_hint">123456789:ABCdefGHIjklMNOpqrsTUVwxyz</string>
-    <string name="infigram_bot_token_info">Bot accounts have Telegram API limits: no contacts list, cannot join channels or groups unless added as admin, and can only message users who have started the bot.</string>
+    <string name="infigram_bot_token_info">Note:\nYou can use @BotFather to create a new bot and get a bot token to sign in.\n\nIf you log in with a bot, Telegram API limitations apply:\n• You do not have access to your contacts.\n• You cannot join groups or channels (unless added as an admin).\n• You can only message users who have already sent /start.\n• You cannot see when users read your messages.\n• The chat list starts empty and fills as messages arrive.</string>
     <string name="infigram_bot_token_empty">Please enter a valid bot token.</string>
     <string name="infigram_qr_login_title">Scan QR Code to Log In</string>
     <string name="infigram_qr_login_subtitle">Open Telegram on another device > Settings > Devices > Link Desktop Device and scan this code.</string>

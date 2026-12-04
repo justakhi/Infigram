@@ -46,6 +46,29 @@ public final class InfigramLoginUi {
         return context.getString(com.infigram.features.R.string.infigram_intro_subtitle);
     }
 
+    public static void brandIntroMessages(CharSequence[] messages) {
+        if (messages == null) {
+            return;
+        }
+        for (int i = 1; i < messages.length; i++) {
+            if (messages[i] == null) {
+                continue;
+            }
+            String s = messages[i].toString();
+            if (s.contains("Telegram")) {
+                if (messages[i] instanceof SpannableStringBuilder) {
+                    SpannableStringBuilder ssb = (SpannableStringBuilder) messages[i];
+                    int idx;
+                    while ((idx = ssb.toString().indexOf("Telegram")) >= 0) {
+                        ssb.replace(idx, idx + "Telegram".length(), "Infigram");
+                    }
+                } else {
+                    messages[i] = s.replace("Telegram", "Infigram");
+                }
+            }
+        }
+    }
+
     public static LinearLayout attachLoginTopBar(
             BaseFragment fragment,
             SizeNotifierFrameLayout root,

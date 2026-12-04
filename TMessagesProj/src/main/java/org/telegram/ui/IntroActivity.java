@@ -151,6 +151,9 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 LocaleController.getString(R.string.Page4Message),
                 LocaleController.getString(R.string.Page6Message)
         };
+        // INFIGRAM START - replace Telegram with Infigram across intro pages 2..6
+        org.telegram.ui.infigram.InfigramLoginUi.brandIntroMessages(messages);
+        // INFIGRAM END
         return true;
     }
 
