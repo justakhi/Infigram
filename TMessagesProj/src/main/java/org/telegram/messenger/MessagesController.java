@@ -10548,6 +10548,16 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         if (fromCache) {
             getMessagesStorage().getDialogs(folderId, offset == 0 ? 0 : nextDialogsCacheOffset.get(folderId, 0), count, folderId == 0 && offset == 0);
+        } else if (getUserConfig().getCurrentUser() != null && getUserConfig().getCurrentUser().bot) {
+            // INFIGRAM START - bots cannot call messages.getDialogs; stop server fetch loop cleanly
+            loadingDialogs.put(folderId, false);
+            dialogsLoaded = true;
+            dialogsEndReached.put(folderId, true);
+            serverDialogsEndReached.put(folderId, true);
+            sortDialogs(new LongSparseArray<>());
+            getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+            return;
+            // INFIGRAM END
         } else {
             TLRPC.TL_messages_getDialogs req = new TLRPC.TL_messages_getDialogs();
             req.limit = count;
@@ -10630,15 +10640,13 @@ public class MessagesController extends BaseController implements NotificationCe
                         AndroidUtilities.runOnUIThread(onEmptyCallback);
                     }
                 } else if ("BOT_METHOD_INVALID".equals(error.text) || (getUserConfig().getCurrentUser() != null && getUserConfig().getCurrentUser().bot)) {
-                    // INFIGRAM START - bots cannot call messages.getDialogs; load local cache & mark server loaded
+                    // INFIGRAM START - bots cannot call messages.getDialogs; mark loaded without re-triggering cache loop
                     AndroidUtilities.runOnUIThread(() -> {
                         loadingDialogs.put(folderId, false);
                         dialogsLoaded = true;
                         dialogsEndReached.put(folderId, true);
                         serverDialogsEndReached.put(folderId, true);
-                        if (allDialogs.isEmpty()) {
-                            getMessagesStorage().getDialogs(folderId, 0, count, folderId == 0);
-                        }
+                        sortDialogs(new LongSparseArray<>());
                         getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
                     });
                     // INFIGRAM END
