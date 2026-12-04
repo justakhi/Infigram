@@ -2845,7 +2845,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 } else if (id == set_username) {
                     presentFragment(new ChangeUsernameActivity());
                 } else if (id == logout) {
-                    presentFragment(new LogoutActivity());
+                    // INFIGRAM START - direct logout for bot accounts
+                    if (!org.telegram.ui.infigram.InfigramLoginUi.handleLogoutIfBot(ProfileActivity.this)) {
+                        presentFragment(new LogoutActivity());
+                    }
+                    // INFIGRAM END
                 } else if (id == set_as_main) {
                     int position = avatarsViewPager.getRealPosition();
                     TLRPC.Photo photo = avatarsViewPager.getPhoto(position);

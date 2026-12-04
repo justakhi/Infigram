@@ -277,7 +277,11 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                         finishFragment();
                     }
                 } else if (id == 2) {
-                    presentSettingFragment(new LogoutActivity());
+                    // INFIGRAM START - direct logout for bot accounts
+                    if (!org.telegram.ui.infigram.InfigramLoginUi.handleLogoutIfBot(SettingsActivity.this)) {
+                        presentSettingFragment(new LogoutActivity());
+                    }
+                    // INFIGRAM END
                 }
             }
         });

@@ -550,7 +550,11 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
         } else if (item.id == INFO_USERNAME) {
             presentFragment(new ChangeUsernameActivity());
         } else if (item.id == BUTTON_LOGOUT) {
-            presentFragment(new LogoutActivity());
+            // INFIGRAM START - direct logout for bot accounts
+            if (!org.telegram.ui.infigram.InfigramLoginUi.handleLogoutIfBot(UserInfoActivity.this)) {
+                presentFragment(new LogoutActivity());
+            }
+            // INFIGRAM END
         }
     }
 

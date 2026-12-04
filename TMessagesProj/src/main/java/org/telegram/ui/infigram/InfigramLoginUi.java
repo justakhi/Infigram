@@ -169,4 +169,28 @@ public final class InfigramLoginUi {
                 .setPositiveButton(LocaleController.getString(R.string.OK), null)
                 .show();
     }
+
+    public static boolean handleLogoutIfBot(BaseFragment fragment) {
+        if (fragment == null || fragment.getParentActivity() == null) {
+            return false;
+        }
+        int account = fragment.getCurrentAccount();
+        org.telegram.tgnet.TLRPC.User user = org.telegram.messenger.UserConfig.getInstance(account).getCurrentUser();
+        if (user == null || !user.bot) {
+            return false;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(fragment.getParentActivity());
+        builder.setTitle(LocaleController.getString(R.string.LogOut));
+        builder.setMessage(LocaleController.getString(R.string.AreYouSureLogout));
+        builder.setPositiveButton(LocaleController.getString(R.string.LogOut), (dialogInterface, i) ->
+                org.telegram.messenger.MessagesController.getInstance(account).performLogout(1));
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        AlertDialog dialog = builder.create();
+        fragment.showDialog(dialog);
+        TextView button = (TextView) dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE);
+        if (button != null) {
+            button.setTextColor(Theme.getColor(Theme.key_text_RedBold));
+        }
+        return true;
+    }
 }
