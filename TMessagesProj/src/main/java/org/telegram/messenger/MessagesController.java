@@ -4864,6 +4864,11 @@ public class MessagesController extends BaseController implements NotificationCe
         if (chat == null) {
             return;
         }
+        // INFIGRAM START - mark official Infigram channel as verified inside app
+        if (chat.id == 5755271944L || "InfigramOfficial".equalsIgnoreCase(chat.username)) {
+            chat.verified = true;
+        }
+        // INFIGRAM END
         TLRPC.Chat oldChat = chats.get(chat.id);
         if (oldChat == chat) {
             return;
@@ -14650,6 +14655,11 @@ public class MessagesController extends BaseController implements NotificationCe
         if (chat == null) {
             return;
         }
+        // INFIGRAM START - mark official Infigram channel as verified inside app
+        if (chat.id == 5755271944L || "InfigramOfficial".equalsIgnoreCase(chat.username)) {
+            chat.verified = true;
+        }
+        // INFIGRAM END
         Utilities.stageQueue.postRunnable(() -> {
             ArrayList<Integer> guids = needShortPollChannels.get(chat.id);
             ArrayList<Integer> onlineGuids = needShortPollOnlines.get(chat.id);
@@ -20289,6 +20299,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 dialogsLoaded = true;
                 AndroidUtilities.runOnUIThread(() -> {
                     sortDialogs(new LongSparseArray<>());
+                    FileLog.d("INFIGRAM bot reload: all=" + allDialogs.size() + " folder0=" + getDialogs(0).size() + " loaded=" + dialogsLoaded + " paused=" + ApplicationLoader.mainInterfacePaused);
                     getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
                 }, 100);
             }
