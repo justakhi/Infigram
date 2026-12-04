@@ -2548,7 +2548,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             }
 
             // INFIGRAM START
-            if (newAccount && activityMode == MODE_LOGIN) {
+            if (activityMode == MODE_LOGIN) {
                 org.telegram.ui.infigram.InfigramLoginUi.attachPhoneViewExtras(this, LoginActivity.this, res -> onAuthSuccess(res));
                 bottomMargin = Math.max(0, bottomMargin - 40);
             }
