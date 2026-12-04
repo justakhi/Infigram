@@ -1,0 +1,297 @@
+<animated-vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:name="splash"
+            android:width="320dp"
+            android:height="320dp"
+            android:viewportWidth="320"
+            android:viewportHeight="320">
+            <group
+                android:name="scaleme"
+                android:pivotX="160"
+                android:pivotY="160"
+                android:scaleX="1"
+                android:scaleY="1">
+                <group android:name="bg">
+                    <path
+                        android:name="circle"
+                        android:pathData="M 160 110 C 146.744 110 134.018 115.271 124.645 124.645 C 115.271 134.018 110 146.744 110 160 C 110 173.256 115.271 185.982 124.645 195.355 C 134.018 204.729 146.744 210 160 210 C 173.256 210 185.982 204.729 195.355 195.355 C 204.729 185.982 210 173.256 210 160 C 210 146.744 204.729 134.018 195.355 124.645 C 185.982 115.271 173.256 110 160 110 Z"
+                        android:fillAlpha="0"
+                        android:strokeWidth="1">
+                        <aapt:attr name="android:fillColor">
+                            <gradient
+                                android:startX="89"
+                                android:startY="231"
+                                android:endX="231"
+                                android:endY="89"
+                                android:type="linear">
+                                <item android:offset="0.0" android:color="#FF1E1B4B" />
+                                <item android:offset="0.45" android:color="#FF283593" />
+                                <item android:offset="1.0" android:color="#FF00A8E8" />
+                            </gradient>
+                        </aapt:attr>
+                    </path>
+                </group>
+                <group
+                    android:name="fg"
+                    android:pivotX="160"
+                    android:pivotY="160"
+                    android:scaleX="0.5"
+                    android:scaleY="0.5">
+                    <clip-path
+                        android:name="mask"
+                        android:pathData="M 160 60 C 133.489 60 108.036 70.543 89.289 89.289 C 70.543 108.036 60 133.489 60 160 C 60 186.511 70.543 211.964 89.289 230.711 C 108.036 249.457 133.489 260 160 260 C 186.511 260 211.964 249.457 230.711 230.711 C 249.457 211.964 260 186.511 260 160 C 260 133.489 249.457 108.036 230.711 89.289 C 211.964 70.543 186.511 60 160 60 Z"/>
+
+                    <!-- Orbital rim & star sparkles -->
+                    <group android:name="orbit_stars">
+                        <path
+                            android:name="orbit_arc"
+                            android:pathData="M 96.4 96.4 A 90 90 0 0 1 223.6 223.6"
+                            android:strokeColor="#B3E5FC"
+                            android:strokeWidth="2.2"
+                            android:strokeLineCap="round"
+                            android:strokeAlpha="0"
+                            android:fillColor="#00000000" />
+                        <path
+                            android:name="star_1"
+                            android:pathData="M 134 94 L 136 100 L 142 102 L 136 104 L 134 110 L 132 104 L 126 102 L 132 100 Z"
+                            android:fillColor="#B3E5FC"
+                            android:fillAlpha="0" />
+                        <path
+                            android:name="star_2"
+                            android:pathData="M 94 156 L 95.5 160.5 L 100 162 L 95.5 163.5 L 94 168 L 92.5 163.5 L 88 162 L 92.5 160.5 Z"
+                            android:fillColor="#B3E5FC"
+                            android:fillAlpha="0" />
+                        <path
+                            android:name="star_3"
+                            android:pathData="M 118 206 L 120 212 L 126 214 L 120 216 L 118 222 L 116 216 L 110 214 L 116 212 Z"
+                            android:fillColor="#B3E5FC"
+                            android:fillAlpha="0" />
+                        <path
+                            android:name="star_4"
+                            android:pathData="M 212 184 L 213.8 189.2 L 219 191 L 213.8 192.8 L 212 198 L 210.2 192.8 L 205 191 L 210.2 189.2 Z"
+                            android:fillColor="#B3E5FC"
+                            android:fillAlpha="0" />
+                    </group>
+
+                    <!-- Spaceship + Tilted Infinity Emblem (slides in diagonally up-right like Telegram's plane) -->
+                    <group
+                        android:name="shuttle_group"
+                        android:translateX="-48"
+                        android:translateY="48">
+                        <path
+                            android:name="shuttle_body"
+                            android:fillColor="#FFFFFF"
+                            android:fillType="evenOdd"
+                            android:fillAlpha="0"
+                            android:pathData="M 205.0 115.0 C 208.8 118.8 206.0 131.5 196.0 145.5 L 160.0 181.5 L 145.5 167.0 L 181.5 131.0 C 195.5 121.0 201.2 111.2 205.0 115.0 Z M 187.5 129.5 C 192.0 130.0 195.8 133.8 196.2 138.2 C 194.2 136.8 191.2 134.0 187.5 129.5 Z" />
+                        <path
+                            android:name="shuttle_wing_l"
+                            android:fillColor="#FFFFFF"
+                            android:fillAlpha="0"
+                            android:pathData="M 175.0 129.0 L 140.0 164.0 L 123.0 147.0 L 115.0 139.0 L 128.5 127.5 C 133.0 124.5 140.5 127.5 149.5 127.5 L 175.0 129.0 Z" />
+                        <path
+                            android:name="shuttle_wing_r"
+                            android:fillColor="#FFFFFF"
+                            android:fillAlpha="0"
+                            android:pathData="M 191.0 145.0 L 156.0 180.0 L 173.0 197.0 L 181.0 205.0 L 192.5 191.5 C 195.5 187.0 192.5 179.5 192.5 170.5 L 191.0 145.0 Z" />
+                        <path
+                            android:name="shuttle_infinity"
+                            android:strokeColor="#FFFFFF"
+                            android:strokeWidth="11.5"
+                            android:strokeLineCap="round"
+                            android:strokeLineJoin="round"
+                            android:strokeAlpha="0"
+                            android:fillColor="#00000000"
+                            android:pathData="M 134.5 165.5 C 126.2 157.2 113.5 160.2 111.8 171.8 C 110.2 182.0 119.0 190.8 129.4 189.0 C 141.0 187.0 149.4 172.2 161.0 170.4 C 171.2 168.8 180.0 177.6 178.2 187.8 C 176.4 199.4 163.5 202.4 155.2 194.2" />
+                    </group>
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <!-- Circle pop-open animation (exact Telegram overshoot timing) -->
+    <target android:name="circle">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="pathData"
+                    android:startOffset="200"
+                    android:duration="300"
+                    android:valueFrom="M 160 110 C 146.744 110 134.018 115.271 124.645 124.645 C 115.271 134.018 110 146.744 110 160 C 110 173.256 115.271 185.982 124.645 195.355 C 134.018 204.729 146.744 210 160 210 C 173.256 210 185.982 204.729 195.355 195.355 C 204.729 185.982 210 173.256 210 160 C 210 146.744 204.729 134.018 195.355 124.645 C 185.982 115.271 173.256 110 160 110 Z"
+                    android:valueTo="M 160 60 C 133.489 60 108.036 70.543 89.289 89.289 C 70.543 108.036 60 133.489 60 160 C 60 186.511 70.543 211.964 89.289 230.711 C 108.036 249.457 133.489 260 160 260 C 186.511 260 211.964 249.457 230.711 230.711 C 249.457 211.964 260 186.511 260 160 C 260 133.489 249.457 108.036 230.711 89.289 C 211.964 70.543 186.511 60 160 60 Z"
+                    android:valueType="pathType"
+                    android:interpolator="@android:anim/overshoot_interpolator"/>
+                <objectAnimator
+                    android:propertyName="fillAlpha"
+                    android:startOffset="200"
+                    android:duration="100"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Foreground overshoot scale -->
+    <target android:name="fg">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="scaleX"
+                    android:startOffset="200"
+                    android:duration="300"
+                    android:valueFrom="0.5"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/overshoot_interpolator"/>
+                <objectAnimator
+                    android:propertyName="scaleY"
+                    android:startOffset="200"
+                    android:duration="300"
+                    android:valueFrom="0.5"
+                    android:valueTo="1"
+                    android:valueType="floatType"
+                    android:interpolator="@android:anim/overshoot_interpolator"/>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Shuttle diagonal launch -->
+    <target android:name="shuttle_group">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="translateX"
+                    android:startOffset="200"
+                    android:duration="300"
+                    android:valueFrom="-48"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:interpolator/linear_out_slow_in"/>
+                <objectAnimator
+                    android:propertyName="translateY"
+                    android:startOffset="200"
+                    android:duration="300"
+                    android:valueFrom="48"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:interpolator="@android:interpolator/linear_out_slow_in"/>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="shuttle_body">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="fillAlpha"
+                android:startOffset="200"
+                android:duration="100"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+    <target android:name="shuttle_wing_l">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="fillAlpha"
+                android:startOffset="200"
+                android:duration="100"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+    <target android:name="shuttle_wing_r">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="fillAlpha"
+                android:startOffset="200"
+                android:duration="100"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+    <target android:name="shuttle_infinity">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="strokeAlpha"
+                android:startOffset="200"
+                android:duration="120"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+
+    <!-- Orbital rim & stars fade-in -->
+    <target android:name="orbit_arc">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="strokeAlpha"
+                android:startOffset="230"
+                android:duration="220"
+                android:valueFrom="0"
+                android:valueTo="0.85"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+    <target android:name="star_1">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="fillAlpha"
+                android:startOffset="250"
+                android:duration="200"
+                android:valueFrom="0"
+                android:valueTo="0.9"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+    <target android:name="star_2">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="fillAlpha"
+                android:startOffset="270"
+                android:duration="200"
+                android:valueFrom="0"
+                android:valueTo="0.85"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+    <target android:name="star_3">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="fillAlpha"
+                android:startOffset="290"
+                android:duration="200"
+                android:valueFrom="0"
+                android:valueTo="0.9"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+    <target android:name="star_4">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:propertyName="fillAlpha"
+                android:startOffset="310"
+                android:duration="200"
+                android:valueFrom="0"
+                android:valueTo="0.85"
+                android:valueType="floatType"
+                android:interpolator="@android:interpolator/fast_out_slow_in"/>
+        </aapt:attr>
+    </target>
+</animated-vector>
