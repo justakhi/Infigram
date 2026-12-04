@@ -784,7 +784,9 @@ public class LanguageSelectActivity extends BaseFragment implements Notification
                         cell.setCheckBoxIcon(0);
                     } else if (position == autoTranslationPosition) {
                         cell.setTextAndCheck(LocaleController.getString(R.string.ShowTranslateChatButton), getChatValue(), getContextValue() || getChatValue());
-                        cell.setCheckBoxIcon(!getUserConfig().isPremium() ? R.drawable.permission_locked : 0);
+                        // INFIGRAM START - remove lock icon for non-Premium
+                        cell.setCheckBoxIcon(0);
+                        // INFIGRAM END
                     }
                     break;
                 }

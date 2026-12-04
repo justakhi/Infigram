@@ -10624,11 +10624,14 @@ public class MessagesController extends BaseController implements NotificationCe
                         AndroidUtilities.runOnUIThread(onEmptyCallback);
                     }
                 } else if ("BOT_METHOD_INVALID".equals(error.text) || (getUserConfig().getCurrentUser() != null && getUserConfig().getCurrentUser().bot)) {
-                    // INFIGRAM START - bots cannot call messages.getDialogs; fall back to local cache & mark loaded
+                    // INFIGRAM START - bots cannot call messages.getDialogs; load local cache & mark server loaded
                     AndroidUtilities.runOnUIThread(() -> {
                         loadingDialogs.put(folderId, false);
                         dialogsEndReached.put(folderId, true);
                         serverDialogsEndReached.put(folderId, true);
+                        if (allDialogs.isEmpty()) {
+                            getMessagesStorage().getDialogs(folderId, 0, count, folderId == 0);
+                        }
                         getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
                     });
                     // INFIGRAM END
@@ -10857,6 +10860,32 @@ public class MessagesController extends BaseController implements NotificationCe
                     dialogs.chats.addAll(res.chats);
                     processLoadedDialogs(dialogs, null, null, dialog.folder_id, 0, 1, DIALOGS_LOAD_TYPE_UNKNOWN, false, false, false);
                 }
+            } else if (error != null && ("BOT_METHOD_INVALID".equals(error.text) || (getUserConfig().getCurrentUser() != null && getUserConfig().getCurrentUser().bot))) {
+                // INFIGRAM START - bots cannot call messages.getPeerDialogs; synthesize local dialog from cached message
+                AndroidUtilities.runOnUIThread(() -> {
+                    if (dialogs_dict.get(dialogId) == null) {
+                        TLRPC.TL_dialog dialog = new TLRPC.TL_dialog();
+                        dialog.id = dialogId;
+                        dialog.peer = getPeer(dialogId);
+                        ArrayList<MessageObject> msgs = dialogMessage.get(dialogId);
+                        if (msgs != null && !msgs.isEmpty()) {
+                            MessageObject top = msgs.get(0);
+                            dialog.top_message = top.getId();
+                            dialog.last_message_date = top.messageOwner.date;
+                            dialog.unread_count = top.isOut() ? 0 : 1;
+                        } else {
+                            dialog.last_message_date = getConnectionsManager().getCurrentTime();
+                        }
+                        dialogs_dict.put(dialogId, dialog);
+                        allDialogs.add(dialog);
+                        sortDialogs(null);
+                        TLRPC.TL_messages_dialogs d = new TLRPC.TL_messages_dialogs();
+                        d.dialogs.add(dialog);
+                        getMessagesStorage().putDialogs(d, 1);
+                        getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+                    }
+                });
+                // INFIGRAM END
             }
             if (newTaskId != 0) {
                 getMessagesStorage().removePendingTask(newTaskId);
