@@ -83,7 +83,9 @@ public class BuildVars {
     private static Boolean betaApp;
     public static boolean isBetaApp() {
         if (betaApp == null) {
-            betaApp = ApplicationLoader.applicationContext != null && "org.telegram.messenger.beta".equals(ApplicationLoader.applicationContext.getPackageName());
+            // INFIGRAM START - match com.infigram.messenger.beta as Beta build
+            betaApp = ApplicationLoader.applicationContext != null && ApplicationLoader.applicationContext.getPackageName().endsWith(".beta");
+            // INFIGRAM END
         }
         return betaApp;
     }
