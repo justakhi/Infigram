@@ -20890,6 +20890,11 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public String getRestrictionReason(ArrayList<TLRPC.RestrictionReason> reasons) {
+        // INFIGRAM START - allow viewing restricted channels in Beta builds when server delivers content
+        if (BuildVars.isBetaApp()) {
+            return null;
+        }
+        // INFIGRAM END
         if (reasons.isEmpty()) {
             return null;
         }
@@ -20909,6 +20914,11 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean isSensitive(ArrayList<TLRPC.RestrictionReason> reasons) {
+        // INFIGRAM START - allow sensitive content in Beta builds
+        if (BuildVars.isBetaApp()) {
+            return false;
+        }
+        // INFIGRAM END
         if (reasons == null || reasons.isEmpty()) {
             return false;
         }
