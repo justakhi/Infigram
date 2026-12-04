@@ -20270,14 +20270,19 @@ public class MessagesController extends BaseController implements NotificationCe
                 getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
             }
             TLRPC.Dialog dialogFinal = dialog;
-            // INFIGRAM START - ensure bot chats are persisted to SQLite and sorted into dialogsByFolder
+            // INFIGRAM START - ensure bot chats have peer set, persist to SQLite, and refresh UI after update finishes
             if (getUserConfig().getCurrentUser() != null && getUserConfig().getCurrentUser().bot) {
+                if (dialogFinal.peer == null) {
+                    dialogFinal.peer = getPeer(dialogId);
+                }
                 TLRPC.TL_messages_dialogs d = new TLRPC.TL_messages_dialogs();
                 d.dialogs.add(dialogFinal);
                 getMessagesStorage().putDialogs(d, 1);
                 dialogsLoaded = true;
-                sortDialogs(new LongSparseArray<>());
-                getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
+                AndroidUtilities.runOnUIThread(() -> {
+                    sortDialogs(new LongSparseArray<>());
+                    getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
+                }, 100);
             }
             // INFIGRAM END
             getMessagesStorage().getDialogFolderId(dialogId, param -> {
