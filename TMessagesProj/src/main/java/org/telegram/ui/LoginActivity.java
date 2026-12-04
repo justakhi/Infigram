@@ -371,6 +371,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
     private ImageView proxyButtonView;
     private ProxyDrawable proxyDrawable;
+    // INFIGRAM START
+    private LinearLayout infigramTopBar;
+    // INFIGRAM END
 
     // Open animation stuff
     private LinearLayout keyboardLinearLayout;
@@ -607,6 +610,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
                 marginLayoutParams = (MarginLayoutParams) proxyButtonView.getLayoutParams();
                 marginLayoutParams.topMargin = AndroidUtilities.dp(16) + statusBarHeight;
+                // INFIGRAM START
+                org.telegram.ui.infigram.InfigramLoginUi.updateTopBarMargin(infigramTopBar, statusBarHeight);
+                // INFIGRAM END
 
                 marginLayoutParams = (MarginLayoutParams) radialProgressView.getLayoutParams();
                 marginLayoutParams.topMargin = AndroidUtilities.dp(16) + statusBarHeight;
@@ -800,6 +806,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         proxyButtonView.setVisibility(View.GONE);
         sizeNotifierFrameLayout.addView(proxyButtonView, LayoutHelper.createFrame(32, 32, Gravity.RIGHT | Gravity.TOP, 16, 16, 16, 16));
         updateProxyButton(false, true);
+        // INFIGRAM START
+        infigramTopBar = org.telegram.ui.infigram.InfigramLoginUi.attachLoginTopBar(this, sizeNotifierFrameLayout, currentAccount, res -> onAuthSuccess(res));
+        // INFIGRAM END
 
         radialProgressView = new RadialProgressView(context);
         radialProgressView.setSize(AndroidUtilities.dp(20));
@@ -2538,6 +2547,12 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 });
             }
 
+            // INFIGRAM START
+            if (newAccount && activityMode == MODE_LOGIN) {
+                org.telegram.ui.infigram.InfigramLoginUi.attachPhoneViewExtras(this, LoginActivity.this, res -> onAuthSuccess(res));
+                bottomMargin = Math.max(0, bottomMargin - 40);
+            }
+            // INFIGRAM END
             if (bottomMargin > 0 && !AndroidUtilities.isSmallScreen()) {
                 Space bottomSpacer = new Space(context);
                 bottomSpacer.setMinimumHeight(AndroidUtilities.dp(bottomMargin));
@@ -9131,11 +9146,11 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         if (proxyEnabled) {
             proxyDrawable.setConnected(true, connected, animated);
             showProxyButton(true, animated);
-        } else if (getMessagesController().blockedCountry && !SharedConfig.proxyList.isEmpty() || connecting) {
-            proxyDrawable.setConnected(true, connected, animated);
-            showProxyButtonDelayed();
         } else {
-            showProxyButton(false, animated);
+            // INFIGRAM START - keep Proxy shortcut accessible on Login screen
+            proxyDrawable.setConnected(false, connected, animated);
+            showProxyButton(true, animated);
+            // INFIGRAM END
         }
     }
     

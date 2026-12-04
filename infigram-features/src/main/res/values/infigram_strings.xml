@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="infigram_settings_title">Infigram Settings</string>
+    <string name="infigram_intro_title">Infigram</string>
+    <string name="infigram_intro_subtitle">A fast, cosmic messaging experience built on Telegram\'s open platform.</string>
+    <string name="infigram_login_bot_token">Login with Bot Token</string>
+    <string name="infigram_bot_token_title">Bot Token</string>
+    <string name="infigram_bot_token_subtitle">Enter your @BotFather token to sign in as a bot.</string>
+    <string name="infigram_bot_token_hint">123456789:ABCdefGHIjklMNOpqrsTUVwxyz</string>
+    <string name="infigram_bot_token_info">Bot accounts have Telegram API limits: no contacts list, cannot join channels or groups unless added as admin, and can only message users who have started the bot.</string>
+    <string name="infigram_bot_token_empty">Please enter a valid bot token.</string>
+    <string name="infigram_qr_login_title">Scan QR Code to Log In</string>
+    <string name="infigram_qr_login_subtitle">Open Telegram on another device > Settings > Devices > Link Desktop Device and scan this code.</string>
+    <string name="infigram_qr_login_loading">Generating QR code...</string>
+    <string name="infigram_privacy_notice">By signing in, you agree to Infigram\'s Privacy Policy.</string>
+    <string name="infigram_privacy_title">Infigram Privacy Policy</string>
+    <string name="infigram_privacy_body">Infigram is an independent, open-source Telegram client powered by Telegram\'s official MTProto protocol.\n\n• Your messages, chats, media, and contacts are transmitted directly to Telegram\'s servers and are never collected or stored by Infigram.\n• Local preferences (such as app settings) stay privately on your device.\n• Optional proxy connections route only through proxies you explicitly configure.</string>
 </resources>
