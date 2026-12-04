@@ -7876,6 +7876,12 @@ public class MessagesController extends BaseController implements NotificationCe
 
     public ArrayList<TLRPC.Dialog> getDialogs(int folderId) {
         ArrayList<TLRPC.Dialog> dialogs = dialogsByFolder.get(folderId);
+        // INFIGRAM START - ensure bot dialogs in allDialogs are always sorted into dialogsByFolder
+        if ((dialogs == null || dialogs.isEmpty()) && !allDialogs.isEmpty() && getUserConfig().getCurrentUser() != null && getUserConfig().getCurrentUser().bot) {
+            sortDialogs(new LongSparseArray<>());
+            dialogs = dialogsByFolder.get(folderId);
+        }
+        // INFIGRAM END
         if (dialogs == null) {
             return new ArrayList<>();
         }
@@ -20264,6 +20270,16 @@ public class MessagesController extends BaseController implements NotificationCe
                 getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
             }
             TLRPC.Dialog dialogFinal = dialog;
+            // INFIGRAM START - ensure bot chats are persisted to SQLite and sorted into dialogsByFolder
+            if (getUserConfig().getCurrentUser() != null && getUserConfig().getCurrentUser().bot) {
+                TLRPC.TL_messages_dialogs d = new TLRPC.TL_messages_dialogs();
+                d.dialogs.add(dialogFinal);
+                getMessagesStorage().putDialogs(d, 1);
+                dialogsLoaded = true;
+                sortDialogs(new LongSparseArray<>());
+                getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
+            }
+            // INFIGRAM END
             getMessagesStorage().getDialogFolderId(dialogId, param -> {
                 if (param != -1) {
                     if (param != 0) {
